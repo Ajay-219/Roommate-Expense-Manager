@@ -129,4 +129,10 @@ GitHub: [Ajay-219](https://github.com/Ajay-219)
 
 ---
 
+
+## Live Demo
+
+[Click here to access SplitSmart](https://roommate-expense-manager-sage.vercel.app/)
+
+
 Built to make shared expense management simple, transparent and organised.
