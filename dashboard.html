@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SplitSmart</title>
+    <link href="css/dashboard.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Sidebar Logo-->
+
+            <div class="sidebar-brand">
+
+                <a href="index.html" class="sidebar-logo">
+
+                    <span class="logo-icon">
+
+                        <i data-lucide="arrow-left-right"></i>
+
+                    </span> Split
+
+                    <span>Smart</span>
+
+                </a>
+
+                <p>Shared Expense Manager</p>
+
+            </div>
+
+            <!-- Sidebar Navigation -->
+
+            <nav class="sidebar-nav" aria-label="Dashboard navigation">
+
+                <p class="nav-label">WORKSPACE</p>
+
+                <button type="button" class="nav-item active" data-section="overview">
+
+                    <i data-lucide="layout-dashboard"></i>
+
+                    <span>Overview</span>
+
+                </button>
+
+                <button type="button" class="nav-item" data-section="roommates">
+
+                    <i data-lucide="users"></i>
+
+                    <span>Roomates</span>
+
+                </button>
+
+                <button type="button" class="nav-item" data-section="expenses">
+
+                    <i data-lucide="wallet"></i>
+
+                    <span>Expenses</span>
+
+                </button>
+
+                <button type="button" class="nav-item" data-section="settlements">
+
+                    <i data-lucide="arrow-left-right"></i>
+
+                    <span>Settlements</span>
+
+                </button>
+
+                <button type="button" class="nav-item" data-section="budgets">
+
+                    <i data-lucide="target"></i>
+
+                    <span>Budgets</span>
+
+                </button>
+
+            </nav>
+
+
+
+            <!-- Sidebar Footer-->
+
+            <div class="sidebar-footer">
+
+                <a href="index.html" class="back-home">
+
+                    <i data-lucide="house"></i>
+                    <span>Back to Home</span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <!-- Dashboard Header-->
+
+            <header class="dashboard-header">
+
+                <div class="header-left">
+
+                    <!-- Mobile Menu Button -->
+
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <!-- Page Information -->
+
+                    <div class="page-info">
+
+                        <h1 id="pageTitle">Overview</h1>
+
+                        <p id="pageDescription">
+
+                            Manage and track your shared expenses.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Header Actions -->
+
+                <div class="header-actions">
+
+                    <button type="button" class="primary-btn" id="headerAddExpense">
+
+                        <i data-lucide="plus"></i>
+
+                        <span>Add Expenses</span>
+                    
+                    </button>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- Dashboard Content -->
+
+            <div class="dashboard-content">
+
+                <!-- Overview Section-->
+
+                <section class="dashboard-section active" id="overview">
+
+                    <div class="stats-grid">
+
+
+                        <!-- Total Expenses -->
+
+                        <div class="stat-card">
+
+                            <div class="stat-header">
+
+                                <p>Total Expenses</p>
+
+                                <div class="stat-icon green">
+
+                                    <i data-lucide="wallet"></i>
+
+                                </div>
+
+                            </div>
+
+                            <h2 id="totalExpenses">₹0.00</h2>
+
+                            <p class="stat-description">
+
+                                All recorded expenses
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- Total Roomates -->
+
+                        <div class="stat-card">
+
+                            <div class="stat-header">
+
+                                <p>Total Roomates</p>
+
+                                <div class="stat-icon blue">
+
+                                    <i data-lucide="users"></i>
+
+                                </div>
+
+                            </div>
+
+                            <h2 id="totalRoommates">0</h2>
+
+                            <p class="stat-description">
+                                Member in your household
+                            </p>
+
+                        </div>
+
+                        <!-- Pending Settlement -->
+
+                        <div class="stat-card">
+
+                            <div class="stat-header">
+
+                                <p>Pending Settlement</p>
+
+                                <div class="stat-icon orange">
+
+                                    <i data-lucide="clock"></i>
+
+                                </div>
+
+                            </div>
+
+                            <h2 id="pendingsettlement">₹0.00</h2>
+
+                            <p class="stat-description">
+
+                                Amount yet to be Settled
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- Monthly Spending -->
+
+                        <div class="stat-card">
+
+                            <div class="stat-header">
+
+                                <p>Monthly Spending</p>
+
+                                <div class="stat-icon green">
+
+                                    <i data-lucide="calendar"></i>
+
+                                </div>
+
+                            </div>
+
+                            <h2 id="overviewMonthlySpending">₹0.00</h2>
+
+                            <p class="stat-description">
+
+                                Expenses recorded this month
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                <!-- ========== Quick Actions ========== -->
+
+                    <div class="panel overview-quick-actions">
+
+                        <div class="panel-header">
+
+                            <div class="panel-title">
+
+                                <h3>Quick Actions</h3>
+
+                                <p>Manage your household finances easily</p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="panel-body">
+
+                            <div class="quick-actions-grid">
+
+                                <button type="button"
+                                    class="quick-action-btn"
+                                    id="quickAddExpense">
+
+                                    <div class="quick-action-icon">
+
+                                        <i data-lucide="receipt-text"></i>
+
+                                    </div>
+
+                                    <span>Add Expense</span>
+
+                                </button>
+
+
+                                <button type="button"
+                                    class="quick-action-btn"
+                                    id="quickAddRoommate">
+
+                                    <div class="quick-action-icon">
+
+                                        <i data-lucide="user-plus"></i>
+
+                                    </div>
+
+                                    <span>Add Roommate</span>
+
+                                </button>
+
+
+                                <button type="button"
+                                    class="quick-action-btn"
+                                    id="quickSettlePayments">
+
+                                    <div class="quick-action-icon">
+
+                                        <i data-lucide="arrow-left-right"></i>
+
+                                    </div>
+
+                                    <span>Settle Payments</span>
+
+                                </button>
+
+
+                                <button type="button"
+                                    class="quick-action-btn"
+                                    id="quickAddBudget">
+
+                                    <div class="quick-action-icon">
+
+                                        <i data-lucide="piggy-bank"></i>
+
+                                    </div>
+
+                                    <span>Add Budget</span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+
+                    <!-- ========== Overview Panels ======== -->
+
+                    <div class="overview-grid">
+
+                        <!-- Recent Expenses -->
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+
+                                <div class="panel-title">
+
+                                    <h3>Recent Expenses</h3>
+
+                                    <p>Latest household transactions</p>
+
+                                </div>
+
+                                <button type="button"
+                                    class="text-btn"
+                                    id="viewAllExpensesBtn">
+
+                                    View All
+
+                                    <i data-lucide="chevron-right"></i>
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="panel-body">
+
+                                <div class="recent-expenses-list"
+                                    id="recentExpensesList">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Roommate Balances -->
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+
+                                <div class="panel-title">
+
+                                    <h3>Roommate Balances</h3>
+
+                                    <p>Current household balances</p>
+
+                                </div>
+
+                                <button type="button" class="text-btn" id="viewAllBalancesBtn">
+
+                                    View All
+
+                                    <i data-lucide="chevron-right"></i>
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="panel-body">
+
+                                <div class="overview-balance-list" id="overviewBalanceList">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Spending by Category -->
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+
+                                <div class="panel-title">
+
+                                    <h3>Spending by Category</h3>
+
+                                    <p>Expense distribution for the current month</p>
+
+                                </div>
+
+                                <i data-lucide="chart-pie"></i>
+
+                            </div>
+
+
+                            <div class="panel-body">
+
+                                <div class="category-spending-list"
+                                    id="categorySpendingList">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Monthly Budget Overview -->
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+
+                                <div class="panel-title">
+
+                                    <h3>Monthly Budget Overview</h3>
+
+                                    <p>Track your current month's budget</p>
+
+                                </div>
+
+
+                                <button type="button" class="text-btn" id="viewAllBudgetsBtn">
+
+                                    View All
+
+                                    <i data-lucide="chevron-right"></i>
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="panel-body">
+
+                                <div class="overview-budget-content"
+                                    id="overviewBudgetContent">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Roomates Section -->
+
+                <section class="dashboard-section" id="roommates">
+
+                    <!-- Roommate Summary -->
+                    <div class="roommate-summary">
+
+                        <div class="roommate-summary-card">
+
+                            <div class="stat-icon green">
+
+                                <i data-lucide="users"></i>
+
+                            </div>
+
+                            <div class="roommate-summary-info">
+
+                                <p>Total Rommates</p>
+
+                                <h2 id="roommateCount">0</h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Roommate Management Panel -->
+
+                    <div class="panel roommate-panel">
+
+                        <!-- Panel Header -->
+
+                        <div class="panel-header">
+
+                            <div class="panel-title">
+
+                                <h3>All Roommates</h3>
+
+                                <p>Manage your houshold memebers</p>
+
+                            </div>
+
+                            <button type="button" class="primary-btn" id="addRoommateBtn">
+
+                                <i data-lucide="user-plus"></i>
+
+                                <span>Add Roommate</span>
+
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- Panel Body -->
+
+
+                        <div class="panel-body">
+
+                            <!-- Search Bar -->
+
+                            <div class="roommate-toolbar">
+
+                                <div class="search-box">
+
+                                    <i data-lucide="search"></i>
+
+                                    <input type="text" id="roommateSearch" placeholder="Search roommates..." autocomplete="off">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Roommate List -->
+
+                            <div class="roommate-list" id="roommateList">
+
+                                <!-- Empty State -->
+
+                                <div class="empty-state">
+
+                                    <div class="empty-icon">
+
+                                        <i data-lucide="users"></i>
+
+                                    </div>
+
+                                    <h4>No roommates yet</h4>
+
+                                    <p>
+
+                                        Add your first roommmate to start managing shared expenses.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+
+                <!-- ======= Expenses Section ======= -->
+
+                <section class="dashboard-section" id="expenses">
+
+                    <!--  Expenses Summary Cards -->
+
+                    <div class="expense-summary">
+
+                        <!-- Total Expenses -->
+
+                        <div class="expense-summary-card">
+
+                            <div class="expense-summary-icon">
+
+                                <i data-lucide="wallet"></i>
+
+                            </div>
+
+                            <div class="expense-summary-info">
+
+                                <p>Total Expenses</p>
+
+                                <h2 id="expensesTotalAmount">₹0.00</h2>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Expense Records -->
+
+                        <div class="expense-summary-card">
+
+                            <div class="expense-summary-icon">
+
+                                <i data-lucide="receipt-text"></i>
+
+                            </div>
+
+                            <div class="expense-summary-info">
+
+                                <p>Expense Records</p>
+
+                                <h2 id="expenseCount">0</h2>
+
+                            </div>
+
+                        </div>
+
+                        <!-- This Month -->
+
+                        <div class="expense-summary-card">
+
+                            <div class="expense-summary-icon">
+
+                                <i data-lucide="calendar-days"></i>
+
+                            </div>
+
+                            <div class="expense-summary-info">
+
+                                <p>This Month</p>
+
+                                <h2 id="monthlyExpenseAmount">₹0.00</h2>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Average Expense -->
+
+                        <div class="expense-summary-card">
+
+                            <div class="expense-summary-icon">
+
+                                <i data-lucide="chart-no-axes-column"></i>
+
+                            </div>
+
+                            <div class="expense-summary-info">
+
+                                <p>Average Expense</p>
+
+                                <h2 id="averageExpenseAmount">₹0.00</h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Expense Management Panel -->
+
+                    <div class="panel expense-panel">
+
+                        <!-- Panel Header -->
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>All Expenses</h3>
+
+                                <p>Track and mangage your household expenses</p>
+
+                            </div>
+
+                            <button type="button" class="primary-btn" id="addExpenseBtn">
+
+                                <i data-lucide="plus"></i>
+
+                                Add Expenses
+
+                            </button>
+
+                        </div>
+
+                        <!-- Panel Body -->
+
+                        <div class="panel-body">
+
+                            <!-- Expense Toolbar -->
+
+                            <div class="expense-toolbar">
+
+                                <!-- Search Expenses -->
+
+                                <div class="search-box">
+
+                                    <i data-lucide="search"></i>
+
+                                    <input type="text" id="expenseSearch" placeholder="Search expenses..." autocomplete="off" aria-label="Search expenses">
+
+                                </div>
+
+                                <!-- Expense Filters -->
+
+                                <div class="expense-filters">
+
+                                    <!-- Category Filter -->
+
+                                    <select id="expenseCategoryFilter" class="expense-filter" aria-label="Filter by category">
+
+                                        <option value="all">All Categories</option>
+                                        <option value="rent">Rent</option>
+                                        <option value="groceries">Groceries</option>
+                                        <option value="food">Food</option>
+                                        <option value="utilities">Utilities</option>
+                                        <option value="transport">Transport</option>
+                                        <option value="entertainment">Entertainment</option>
+                                        <option value="household">Household</option>
+                                        <option value="other">Other</option>
+
+                                    </select>
+
+                                    <!-- Date Filter -->
+
+                                    <select id="expenseDateFilter" class="expense-filter" aria-label="Filter by date">
+
+                                        <option value="all">All Time</option>
+                                        <option value="today">Today</option>
+                                        <option value="week">This Week</option>
+                                        <option value="month">This Month</option>
+                                        <option value="last-month">Last Month</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Expense List -->
+
+                            <div class="expense-list" id="expenseList">
+
+                                <div class="empty-state">
+
+                                    <div class="empty-icon">
+
+                                        <i data-lucide="receipt-text"></i>
+
+                                    </div>
+
+                                    <h4>No expenses yet</h4>
+
+                                    <p>
+
+                                        Add your first expense to start tracking and splitting household expenses
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!--================ Settlement Section ============= -->
+
+                <section class="dashboard-section" id="settlements">
+
+                    <!-- Settlement Summary -->
+
+                    <div class="settlement-summary-grid">
+
+                        <div class="settlement-stat-card">
+
+                            <div class="settlement-stat-icon">
+
+                                <i data-lucide="wallet"></i>
+
+                            </div>
+
+                            <p>Total Outstanding</p>
+
+                            <h2 id="totalOutstandingAmount">₹0.00</h2>
+
+                        </div>
+
+                        <div class="settlement-stat-card">
+
+                            <div class="settlement-stat-icon">
+
+                                <i data-lucide="arrow-left-right"></i>
+
+                            </div>
+
+                            <p>Pending Settlement</p>
+
+                            <h2 id="pendingSettlementCount">0</h2>
+
+                        </div>
+
+                        <div class="settlement-stat-card">
+
+                            <div class="settlement-stat-icon">
+
+                                <i data-lucide="circle-check"></i>
+
+                            </div>
+
+                            <p>Total Settled</p>
+
+                            <h2 id="totalSettledAmount">₹0.00</h2>
+
+                        </div>
+
+                        <div class="settlement-stat-card">
+
+                            <div class="settlement-stat-icon">
+
+                                <i data-lucide="receipt-text"></i>
+
+                            </div>
+
+                            <p>Completed Payments</p>
+
+                            <h2 id="completedPaymentCount">0</h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Roommate Balances -->
+
+                    <div class="panel settlement-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>Roommate Balances</h3>
+
+                                <p>View individual outstanding balances</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="panel-body">
+
+                            <div class="settlement-balance-list" id="settlementBalanceList">
+
+                            </div>
+                            
+                        </div>
+
+                    </div>
+
+
+                    <!-- Recommented Settlements -->
+
+                    <div class="panel settlement-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>Recommended Settlements</h3>
+
+                                <p>Simplified payments to clear outstanding debts</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="panel-body">
+
+                            <div class="settlement-list" id="settlementList">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Payment History -->
+
+                    <div class="panel settlement-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>Payment History</h3>
+
+                                <p>Track completed settlement payments</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="panel-body">
+
+                            <div class="payment-history-list" id="paymentHistoryList">
+                                
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ========== Budget Management Section ========== -->
+
+                <section class="dashboard-section" id="budgets">
+
+                    <!-- Budget Summary Cards -->
+
+                    <div class="budget-summary-grid">
+
+                        <!-- Total Budget -->
+
+                        <div class="budget-stat-card">
+
+                            <div class="budget-stat-icon">
+                                <i data-lucide="wallet"></i>
+                            </div>
+
+                            <p>Total Budget</p>
+
+                            <h2 id="totalBudgetAmount">₹0.00</h2>
+
+                        </div>
+
+
+                        <!-- Total Spent -->
+
+                        <div class="budget-stat-card">
+
+                            <div class="budget-stat-icon">
+                                <i data-lucide="receipt-text"></i>
+                            </div>
+
+                            <p>Total Spent</p>
+
+                            <h2 id="totalBudgetSpent">₹0.00</h2>
+
+                        </div>
+
+
+                        <!-- Remaining Budget -->
+
+                        <div class="budget-stat-card">
+
+                            <div class="budget-stat-icon">
+                                <i data-lucide="piggy-bank"></i>
+                            </div>
+
+                            <p>Remaining Budget</p>
+
+                            <h2 id="remainingBudgetAmount">₹0.00</h2>
+
+                        </div>
+
+
+                        <!-- Exceeded Budgets -->
+
+                        <div class="budget-stat-card">
+
+                            <div class="budget-stat-icon budget-warning-icon">
+                                <i data-lucide="triangle-alert"></i>
+                            </div>
+
+                            <p>Exceeded Budgets</p>
+
+                            <h2 id="exceededBudgetCount">0</h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Monthly Budgets Panel -->
+
+                    <div class="panel budget-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>Monthly Budgets</h3>
+
+                                <p>Set and monitor category-wise spending limits</p>
+
+                            </div>
+
+                            <button type="button"
+                                class="primary-btn"
+                                id="addBudgetBtn">
+
+                                <i data-lucide="plus"></i>
+
+                                <span>Add Budget</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="panel-body">
+
+                            <!-- Budget Filters -->
+
+                            <div class="budget-filters">
+
+                                <div class="budget-month-filter">
+
+                                    <label for="budgetMonthFilter">
+                                        Select Month
+                                    </label>
+
+                                    <input type="month"
+                                        id="budgetMonthFilter">
+
+                                </div>
+
+                                <div class="budget-category-filter">
+
+                                    <label for="budgetCategoryFilter">
+                                        Category
+                                    </label>
+
+                                    <select id="budgetCategoryFilter">
+
+                                        <option value="all">
+                                            All Categories
+                                        </option>
+
+                                        <option value="rent">Rent</option>
+
+                                        <option value="groceries">Groceries</option>
+
+                                        <option value="food">Food</option>
+
+                                        <option value="utilities">Utilities</option>
+
+                                        <option value="transport">Transport</option>
+
+                                        <option value="entertainment">Entertainment</option>
+
+                                        <option value="household">Household</option>
+
+                                        <option value="other">Other</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Budget Cards -->
+
+                            <div class="budget-list" id="budgetList">
+
+                                <div class="empty-state">
+
+                                    <div class="empty-icon">
+
+                                        <i data-lucide="wallet"></i>
+
+                                    </div>
+
+                                    <h4>No budgets yet</h4>
+
+                                    <p>
+                                        Create your first budget to manage
+                                        your monthly spending.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ==== Add Roommate Model===== -->
+
+    <div class="modal-overlay" id="roommateModal" role="dialog" aria-modal="true" aria-labelledby="roommateModalTitle">
+
+        <div class="modal">
+
+            <!-- Modal Header -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="roommateModalTitle">
+
+                        Add Roommate
+
+                    </h2>
+
+                    <p id="roommateModalDescription">
+                        Enter your roommate's details below.
+                    </p>
+
+                </div>
+
+                <button type="button" class="modal-close-btn" id="closeRoommateModal" aria-label="Close modal">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- Roommate Form -->
+
+            <form id="roommateForm">
+
+                <div class="modal-body">
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+
+                        <label for="roommateName">
+
+                            Full Name *
+
+                        </label>
+
+                        <input type="text" id="roommateName" placeholder="Enter full name" required>
+
+                    </div>
+
+                    <!-- Email Address -->
+
+                    <div class="form-group">
+
+                        <label for="roommateEmail">
+
+                            Email Address *
+
+                        </label>
+
+                        <input type="email" id="roommateEmail" placeholder="Enter email address" required>
+
+                    </div>
+
+                    <!-- Phone Number -->
+
+                    <div class="form-group">
+
+                        <label for="roommatePhone">
+
+                            phone Number (optional)
+
+                        </label>
+
+                        <input type="tel" id="roommatePhone" placeholder="Enter phone number">
+
+                    </div>
+
+                </div>
+
+                <!-- Modal Footer -->
+
+                <div class="modal-footer">
+
+                    <button type="button" class="secondary-btn" id="cancelRoommateBtn">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit" class="primary-btn" id="saveRoommateBtn">
+
+                        <i data-lucide="check"></i>
+
+                        <span> save Roommate</span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!--  ========= Add Expense Modal =========== -->
+
+    <div class="modal-overlay" id="expenseModal">
+
+        <div class="modal expense-modal" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle">
+
+            <!-- Modal Header -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="expenseModalTitle">Add Expense</h2>
+
+                    <p>Enter your Shared expense datails.</p>
+
+                </div>
+
+                <button type="button" class="modal-close-btn" id="closeExpenseModal" aria-label="Close expense form">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <!-- Expense Form -->
+
+            <form id="expenseForm">
+
+                <div class="modal-body">
+
+                    <!-- Expense Title -->
+
+                    <div class="form-group">
+
+                        <label for="expenseTitle">
+
+                            Expense Title *
+
+                        </label>
+
+                        <input type="text" id="expenseTitle" placeholder="e.g Monthly Groceries" maxlength="100" required>
+
+                    </div>
+
+                    <!-- Expense Amount -->
+
+                    <div class="form-group">
+
+                        <label for="expenseAmount">
+
+                            Amount (₹) *
+
+                        </label>
+
+                        <input type="number" id="expenseAmount" placeholder="Enter amount" min="0.01" step="0.01" required>
+
+
+                    </div>
+
+                    <div class="expense-form-row">
+
+                        <!-- Expense Category -->
+
+                        <div class="form-group">
+
+                            <label for="expenseCategory">
+                                Category *
+                            </label>
+
+                            <select id="expenseCategory" required>
+
+                                <option value="">Select category</option>
+                                <option value="rent">Rent</option>
+                                <option value="groceries">Groceries</option>
+                                <option value="food">Food</option>
+                                <option value="utilities">Utilities</option>
+                                <option value="transport">Transport</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="household">Household</option>
+                                <option value="other">Other</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Paid By -->
+
+                        <div class="form-group">
+
+                            <label for="expensePaidBy">
+                                Paid By *
+                            </label>
+
+                            <select id="expensePaidBy" required>
+
+                                <option value="">Select roommate</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Expense Date -->
+
+                    <div class="form-group">
+
+                        <label for="expenseDate">
+
+                            Expense Date *
+                        </label>
+
+                        <input type="date" id="expenseDate" required>
+
+                    </div>
+
+                    <!-- Split Between -->
+
+                    <div class="form-group">
+
+                        <label id="splitBetweenLabel">
+
+                            Split Between *
+                        </label>
+
+                        <div class="expense-participants" id="expenseParticipants" role="group" aria-labelledby="splitBetweenLabel">
+
+                            <p> Roommates will appear here.</p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Split Method -->
+
+                    <div class="form-group">
+
+                        <label id="splitMethodLabel">
+
+                            Split Method *
+
+                        </label>
+
+                        <div class="split-method-options" role="group" aria-labelledby="splitMethodLabel">
+
+                            <label class="split-option">
+
+                                <input type="radio" name="splitMethod" value="equal" checked>
+
+                                <span>Equal Split</span>
+
+                            </label>
+
+                            <label class="split-option">
+
+                                <input type="radio" name="splitMethod" value="custom">
+
+                                <span>Custom Split</span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Custom Split Container -->
+
+                    <div id="customSplitContainer" hidden>
+
+                    </div>
+
+                    <!-- Expense Notes -->
+
+                    <div class="form-group">
+
+                        <label for="expenseNotes">
+
+                            Notes (optional)
+
+                        </label>
+
+                        <textarea id="expenseNotes" rows="3" placeholder="Enter additional details..." maxlength="500"></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Modal Footer -->
+
+                <div class="modal-footer">
+
+                    <button type="button" class="secondary-btn" id="cancelExpenseBtn">
+
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+
+                        <i data-lucide="check"></i>
+
+                            Save Expense
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========== Budget Modal ========== -->
+
+    <div class="modal-overlay" id="budgetModal">
+
+        <div class="modal">
+
+            <!-- Modal Header -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h3 id="budgetModalTitle">Add Budget</h3>
+
+                    <p id="budgetModalDescription">
+                        Set your monthly spending limit.
+                    </p>
+
+                </div>
+
+                <button type="button" class="modal-close" id="closeBudgetModal" aria-label="Close budget modal">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- Budget Form -->
+
+            <form id="budgetForm">
+
+                <div class="modal-body">
+
+                    <!-- Category -->
+
+                    <div class="form-group">
+
+                        <label for="budgetCategory">
+                            Category
+                        </label>
+
+                        <select id="budgetCategory" required>
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                            <option value="rent">Rent</option>
+
+                            <option value="groceries">Groceries</option>
+
+                            <option value="food">Food</option>
+
+                            <option value="utilities">Utilities</option>
+
+                            <option value="transport">Transport</option>
+
+                            <option value="entertainment">Entertainment</option>
+
+                            <option value="household">Household</option>
+
+                            <option value="other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Budget Amount -->
+
+                    <div class="form-group">
+
+                        <label for="budgetAmount">
+                            Budget Amount (₹)
+                        </label>
+
+                        <input type="number"
+                            id="budgetAmount"
+                            placeholder="Enter budget amount"
+                            min="0.01"
+                            step="0.01"
+                            required>
+
+                    </div>
+
+
+                    <!-- Budget Month -->
+
+                    <div class="form-group">
+
+                        <label for="budgetMonth">
+                            Budget Month
+                        </label>
+
+                        <input type="month"
+                            id="budgetMonth"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Modal Footer -->
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                        class="secondary-btn"
+                        id="cancelBudgetBtn">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                        class="primary-btn"
+                        id="saveBudgetBtn">
+
+                        <i data-lucide="check"></i>
+
+                        <span>Save Budget</span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript Scripts -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
